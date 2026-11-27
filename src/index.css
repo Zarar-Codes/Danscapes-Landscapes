@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  /* ==========================================================================
+     DANSCAPES LANDSCAPES — BRAND COLOUR SYSTEM
+     Verified colours extracted directly from live site:
+       https://danscapeslandscape.wixsite.com/danscapeslandscapes
+     --------------------------------------------------------------------------
+     VERIFIED PRIMARY (Eucalyptus Sage Scale):
+       --color-sage-light:   #DFE4DB  (Wix --color_16)
+       --color-sage-soft:    #C0C9B6  (Wix --color_17)
+       --color-sage-primary: #A0AE92  (Wix --color_2 / --color_18 / --color_41)
+       --color-sage-deep:    #6B7A5B  (Wix --color_19)
+       --color-forest-dark:  #353D2D  (Wix --color_20)
+
+     VERIFIED SECONDARY (Botanical Olive Scale):
+       --color-olive-tint:   #DDE2D7  (Wix --color_31)
+       --color-olive-mid:    #8C9D7A  (Wix --color_33)
+       --color-olive-deep:   #5D6B4F  (Wix --color_34)
+       --color-forest-ink:   #2F3527  (Wix --color_35)
+
+     VERIFIED ACCENT (Native Heather / Plum Scale):
+       --color-plum-soft:    #D5C0D0  (Wix --color_26)
+       --color-plum-accent:  #AB80A2  (Wix --color_4 / --color_27)
+       --color-plum-deep:    #87597D  (Wix --color_28)
+
+     VERIFIED NEUTRALS (Background & Typography):
+       --color-canvas:       #FFFFFF  (Wix --color_0 / --color_6)
+       --color-charcoal:     #404040  (Wix --color_1 / --color_15)
+       --color-slate-body:   #5A5A5A  (Wix --color_3 / --color_25)
+       --color-muted:        #707070  (Wix --color_14)
+       --color-rule:         #CFCFCF  (Wix --color_12)
+
+     PROPOSED COMPLEMENTARY SURFACE TINTS (derived from #DFE4DB at <4% sat):
+       --color-stone-wash:   #F6F7F4  (Proposed subtle warm-sage off-white canvas)
+       --color-forest-night: #23281E  (Proposed deep footer / high-contrast dark surface)
+     ========================================================================== */
+
+  --color-sage-light: #DFE4DB;
+  --color-sage-soft: #C0C9B6;
+  --color-sage-primary: #A0AE92;
+  --color-sage-deep: #6B7A5B;
+  --color-forest-dark: #353D2D;
+  --color-forest-ink: #2F3527;
+  --color-forest-night: #23281E;
+
+  --color-olive-tint: #DDE2D7;
+  --color-olive-mid: #8C9D7A;
+  --color-olive-deep: #5D6B4F;
+
+  --color-plum-soft: #D5C0D0;
+  --color-plum-accent: #AB80A2;
+  --color-plum-deep: #87597D;
+
+  --color-stone-wash: #F6F7F4;
+  --color-charcoal: #404040;
+  --color-slate-body: #5A5A5A;
+  --color-muted: #707070;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-charcoal);
+    background-color: #ffffff;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sage-deep);
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle section reveal utility respecting prefers-reduced-motion */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 650ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-base.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

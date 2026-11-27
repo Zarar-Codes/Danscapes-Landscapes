@@ -1,0 +1,6 @@
+{
+  "name": "Danscapes Landscapes",
+  "description": "Professional landscaping, horticultural services, bush regeneration, and outdoor property care across the Central Coast, NSW.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
